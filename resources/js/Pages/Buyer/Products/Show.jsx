@@ -2,7 +2,9 @@ import { Head, Link, useForm } from "@inertiajs/react";
 import { useState } from "react";
 import Alert from "@/Components/Alert";
 
-export default function Show({ product }) {
+export default function Show({ product, auth }) {
+    const [showDropdown, setShowDropdown] = useState(false);
+    
     const { data, setData, post, processing } = useForm({
         product_id: product.id,
         quantity: 1,
@@ -67,12 +69,41 @@ export default function Show({ product }) {
                                 >
                                     Cart
                                 </Link>
-                                <Link
-                                    href="/profile"
-                                    className="text-sm text-gray-600 hover:text-gray-900 transition-colors"
-                                >
-                                    Account
-                                </Link>
+                                <div className="relative">
+                                    <button
+                                        onClick={() => setShowDropdown(!showDropdown)}
+                                        className="flex items-center gap-2 text-sm text-gray-600 hover:text-gray-900"
+                                    >
+                                        <span>Account</span>
+                                        <svg
+                                            className={`h-4 w-4 transition-transform ${showDropdown ? 'rotate-180' : ''}`}
+                                            fill="none"
+                                            stroke="currentColor"
+                                            viewBox="0 0 24 24"
+                                        >
+                                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                                        </svg>
+                                    </button>
+
+                                    {showDropdown && (
+                                        <div className="absolute right-0 mt-2 w-48 border border-gray-200 bg-white shadow-sm">
+                                            <Link
+                                                href={route('profile.edit')}
+                                                className="block border-b border-gray-100 px-4 py-3 text-sm text-gray-900 hover:bg-gray-50"
+                                            >
+                                                Profile
+                                            </Link>
+                                            <Link
+                                                href={route('logout')}
+                                                method="post"
+                                                as="button"
+                                                className="block w-full px-4 py-3 text-left text-sm text-gray-900 hover:bg-gray-50"
+                                            >
+                                                Log Out
+                                            </Link>
+                                        </div>
+                                    )}
+                                </div>
                             </div>
                         </div>
                     </div>

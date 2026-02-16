@@ -103,7 +103,7 @@ class DashboardController extends Controller
             ->select('status', DB::raw('COUNT(*) as count'))
             ->groupBy('status')
             ->get()
-            ->pluck('count', 'status');
+            ->mapWithKeys(fn($item) => [$item->status->value => $item->count]);
 
         // Recent Orders
         $recentOrders = $seller->orderItems()
