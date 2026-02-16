@@ -16,7 +16,7 @@ class UpdateInventory
         //
     }
 
-    public function handle(OrderPlaced $event): void
+    public function __invoke(OrderPlaced $event): void
     {
         foreach ($event->order->items as $item) {
             $item->product->decrementStock($item->quantity);

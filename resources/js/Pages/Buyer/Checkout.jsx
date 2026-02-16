@@ -45,10 +45,7 @@ export default function Checkout({ cart, addresses }) {
         }
 
         post(route('buyer.checkout.store'), {
-            onSuccess: () => {
-                setAlert({ type: 'success', message: 'Order placed successfully!' });
-            },
-            onError: () => {
+            onError: (errors) => {
                 setAlert({ type: 'error', message: 'Failed to place order. Please try again.' });
             },
         });
@@ -212,67 +209,7 @@ export default function Checkout({ cart, addresses }) {
                             <div className="border border-gray-200 p-6">
                                 <h2 className="text-base font-medium text-gray-900 mb-4">Payment Method</h2>
                                 <div className="space-y-3">
-                                    <label className="flex items-center p-4 border border-gray-200 cursor-pointer hover:border-gray-400">
-                                        <input
-                                            type="radio"
-                                            name="payment_method"
-                                            value="card"
-                                            checked={data.payment_method === 'card'}
-                                            onChange={(e) => setData('payment_method', e.target.value)}
-                                            className="mr-3"
-                                        />
-                                        <div className="flex-1">
-                                            <div className="font-medium text-gray-900">Credit / Debit Card</div>
-                                            <div className="text-sm text-gray-600">Visa, Mastercard, AmEx</div>
-                                        </div>
-                                    </label>
-
-                                    <label className="flex items-center p-4 border border-gray-200 cursor-pointer hover:border-gray-400">
-                                        <input
-                                            type="radio"
-                                            name="payment_method"
-                                            value="paypal"
-                                            checked={data.payment_method === 'paypal'}
-                                            onChange={(e) => setData('payment_method', e.target.value)}
-                                            className="mr-3"
-                                        />
-                                        <div className="flex-1">
-                                            <div className="font-medium text-gray-900">PayPal</div>
-                                            <div className="text-sm text-gray-600">Pay with your PayPal account</div>
-                                        </div>
-                                    </label>
-
-                                    <label className="flex items-center p-4 border border-gray-200 cursor-pointer hover:border-gray-400">
-                                        <input
-                                            type="radio"
-                                            name="payment_method"
-                                            value="gcash"
-                                            checked={data.payment_method === 'gcash'}
-                                            onChange={(e) => setData('payment_method', e.target.value)}
-                                            className="mr-3"
-                                        />
-                                        <div className="flex-1">
-                                            <div className="font-medium text-gray-900">GCash</div>
-                                            <div className="text-sm text-gray-600">Pay using GCash wallet</div>
-                                        </div>
-                                    </label>
-
-                                    <label className="flex items-center p-4 border border-gray-200 cursor-pointer hover:border-gray-400">
-                                        <input
-                                            type="radio"
-                                            name="payment_method"
-                                            value="cod"
-                                            checked={data.payment_method === 'cod'}
-                                            onChange={(e) => setData('payment_method', e.target.value)}
-                                            className="mr-3"
-                                        />
-                                        <div className="flex-1">
-                                            <div className="font-medium text-gray-900">Cash on Delivery</div>
-                                            <div className="text-sm text-gray-600">Pay when you receive your order</div>
-                                        </div>
-                                    </label>
-
-                                    <label className="flex items-center p-4 border border-gray-200 cursor-pointer hover:border-gray-400 bg-gray-50">
+                                    <label className="flex items-center p-4 border-2 border-green-500 cursor-pointer bg-green-50">
                                         <input
                                             type="radio"
                                             name="payment_method"
@@ -280,18 +217,19 @@ export default function Checkout({ cart, addresses }) {
                                             checked={data.payment_method === 'mock'}
                                             onChange={(e) => setData('payment_method', e.target.value)}
                                             className="mr-3"
+                                            disabled
                                         />
                                         <div className="flex-1">
-                                            <div className="font-medium text-gray-900">Mock Payment (Test)</div>
-                                            <div className="text-sm text-gray-600">For development testing only</div>
+                                            <div className="font-medium text-gray-900">Mock Payment (Test Mode)</div>
+                                            <div className="text-sm text-gray-600">For development and testing purposes only</div>
                                         </div>
                                     </label>
                                 </div>
 
-                                <div className="mt-4 p-3 bg-gray-50 border-l-2 border-gray-400">
-                                    <p className="text-xs text-gray-600">
-                                        <strong>Note:</strong> All payment methods are mockups for demonstration purposes. 
-                                        No actual payment processing will occur.
+                                <div className="mt-4 p-3 bg-yellow-50 border-l-4 border-yellow-400">
+                                    <p className="text-xs text-yellow-800">
+                                        <strong>⚠️ Test Mode:</strong> This is a mock payment system. No actual payment will be processed. 
+                                        Inventory will still be updated for testing purposes.
                                     </p>
                                 </div>
                             </div>

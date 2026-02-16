@@ -64,14 +64,18 @@ class CheckoutController extends Controller
             $billingAddress
         );
 
+        // All payments are mock for testing - always use MOCK method
         $payment = $this->paymentService->createPayment(
             $order,
-            PaymentMethod::from($request->payment_method)
+            PaymentMethod::MOCK
         );
 
-        $this->paymentService->processPayment($payment, $request->payment_data ?? []);
+        $this->paymentService->processPayment($payment, [
+            'original_method' => $request->payment_method,
+        ]);
 
         return redirect()->route('buyer.orders.show', $order)
-            ->with('success', 'Order placed successfully!');
+            ->with('payment_success', true)
+            ->with('success', 'Payment successful! Your order has been placed.');
     }
 }

@@ -2,10 +2,6 @@
 
 namespace App\Providers;
 
-use App\Events\OrderPlaced;
-use App\Listeners\SendOrderConfirmation;
-use App\Listeners\UpdateInventory;
-use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Vite;
 use Illuminate\Support\ServiceProvider;
 
@@ -31,9 +27,6 @@ class AppServiceProvider extends ServiceProvider
             \Illuminate\Support\Facades\URL::forceScheme('https');
         }
 
-        Event::listen(OrderPlaced::class, [
-            UpdateInventory::class,
-            SendOrderConfirmation::class,
-        ]);
+        // Events are auto-discovered via __invoke methods in listeners
     }
 }

@@ -16,7 +16,7 @@ class SendOrderConfirmation
         //
     }
 
-    public function handle(OrderPlaced $event): void
+    public function __invoke(OrderPlaced $event): void
     {
         // Send order confirmation email to buyer
         // Mail::to($event->order->user->email)->send(new OrderConfirmationMail($event->order));
