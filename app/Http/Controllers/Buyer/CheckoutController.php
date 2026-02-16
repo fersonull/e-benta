@@ -13,6 +13,7 @@ use App\Services\OrderService;
 use App\Services\PaymentService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response as HttpResponse;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -22,10 +23,9 @@ class CheckoutController extends Controller
         private CartService $cartService,
         private OrderService $orderService,
         private PaymentService $paymentService
-    ) {
-    }
+    ) {}
 
-    public function index(Request $request): Response
+    public function index(Request $request): Response|RedirectResponse
     {
         $cart = $this->cartService->getOrCreateCart(
             $request->user(),
@@ -54,7 +54,7 @@ class CheckoutController extends Controller
         );
 
         $shippingAddress = Address::findOrFail($request->shipping_address_id);
-        $billingAddress = $request->billing_address_id 
+        $billingAddress = $request->billing_address_id
             ? Address::findOrFail($request->billing_address_id)
             : $shippingAddress;
 
