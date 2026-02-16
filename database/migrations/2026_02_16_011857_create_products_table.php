@@ -13,7 +13,19 @@ return new class extends Migration
     {
         Schema::create('products', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('seller_id')->constrained()->cascadeOnDelete();
+            $table->foreignId('category_id')->constrained()->cascadeOnDelete();
+            $table->string('name');
+            $table->string('slug')->unique();
+            $table->text('description');
+            $table->decimal('price', 10, 2);
+            $table->integer('stock')->default(0);
+            $table->string('status')->default('draft');
             $table->timestamps();
+            
+            $table->index(['seller_id', 'status']);
+            $table->index('category_id');
+            $table->index('slug');
         });
     }
 

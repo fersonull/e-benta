@@ -13,7 +13,19 @@ return new class extends Migration
     {
         Schema::create('orders', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('user_id')->constrained()->cascadeOnDelete();
+            $table->string('order_number')->unique();
+            $table->string('status')->default('pending');
+            $table->decimal('subtotal', 10, 2);
+            $table->decimal('tax', 10, 2)->default(0);
+            $table->decimal('shipping_fee', 10, 2)->default(0);
+            $table->decimal('total', 10, 2);
+            $table->foreignId('shipping_address_id')->nullable()->constrained('addresses')->nullOnDelete();
+            $table->foreignId('billing_address_id')->nullable()->constrained('addresses')->nullOnDelete();
             $table->timestamps();
+            
+            $table->index(['user_id', 'status']);
+            $table->index('order_number');
         });
     }
 

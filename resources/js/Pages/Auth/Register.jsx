@@ -11,6 +11,7 @@ export default function Register() {
         email: '',
         password: '',
         password_confirmation: '',
+        role: 'buyer',
     });
 
     const submit = (e) => {
@@ -58,6 +59,37 @@ export default function Register() {
                     />
 
                     <InputError message={errors.email} className="mt-2" />
+                </div>
+
+                <div className="mt-4">
+                    <InputLabel htmlFor="role" value="I want to" />
+
+                    <div className="mt-2 flex gap-4">
+                        <label className="flex items-center">
+                            <input
+                                type="radio"
+                                name="role"
+                                value="buyer"
+                                checked={data.role === 'buyer'}
+                                onChange={(e) => setData('role', e.target.value)}
+                                className="mr-2 rounded border-gray-300 text-indigo-600 shadow-sm focus:ring-indigo-500"
+                            />
+                            <span className="text-sm text-gray-700">Buy products</span>
+                        </label>
+                        <label className="flex items-center">
+                            <input
+                                type="radio"
+                                name="role"
+                                value="seller"
+                                checked={data.role === 'seller'}
+                                onChange={(e) => setData('role', e.target.value)}
+                                className="mr-2 rounded border-gray-300 text-indigo-600 shadow-sm focus:ring-indigo-500"
+                            />
+                            <span className="text-sm text-gray-700">Sell products</span>
+                        </label>
+                    </div>
+
+                    <InputError message={errors.role} className="mt-2" />
                 </div>
 
                 <div className="mt-4">

@@ -13,7 +13,14 @@ return new class extends Migration
     {
         Schema::create('sellers', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('user_id')->unique()->constrained()->cascadeOnDelete();
+            $table->string('store_name');
+            $table->text('store_description')->nullable();
+            $table->string('store_logo')->nullable();
+            $table->string('status')->default('pending');
             $table->timestamps();
+            
+            $table->index('status');
         });
     }
 
