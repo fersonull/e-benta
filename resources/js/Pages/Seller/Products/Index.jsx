@@ -1,36 +1,12 @@
 import { Head, Link } from '@inertiajs/react';
+import SellerLayout from '@/Layouts/SellerLayout';
 
-export default function Index({ products }) {
+export default function Index({ auth, products }) {
     return (
-        <>
+        <SellerLayout user={auth.user}>
             <Head title="My Products" />
 
             <div className="min-h-screen bg-white">
-                {/* Header */}
-                <nav className="border-b border-gray-100">
-                    <div className="mx-auto max-w-7xl px-6 lg:px-8">
-                        <div className="flex h-16 items-center justify-between">
-                            <Link href="/" className="text-xl font-medium text-gray-900 tracking-tight">
-                                e-benta
-                            </Link>
-
-                            <div className="flex items-center gap-8">
-                                <Link href="/seller/dashboard" className="text-sm text-gray-600 hover:text-gray-900 transition-colors">
-                                    Dashboard
-                                </Link>
-                                <Link href="/seller/products" className="text-sm text-gray-900 font-medium">
-                                    Products
-                                </Link>
-                                <Link href="/seller/orders" className="text-sm text-gray-600 hover:text-gray-900 transition-colors">
-                                    Orders
-                                </Link>
-                                <Link href="/profile" className="text-sm text-gray-600 hover:text-gray-900 transition-colors">
-                                    Account
-                                </Link>
-                            </div>
-                        </div>
-                    </div>
-                </nav>
 
                 <div className="mx-auto max-w-7xl px-6 py-12 lg:px-8">
                     {/* Page Header */}
@@ -145,6 +121,6 @@ export default function Index({ products }) {
                     )}
                 </div>
             </div>
-        </>
+        </SellerLayout>
     );
 }

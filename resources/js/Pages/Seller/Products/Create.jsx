@@ -1,6 +1,7 @@
 import { Head, useForm } from '@inertiajs/react';
 import { useState } from 'react';
 import SellerLayout from '@/Layouts/SellerLayout';
+import CategorySelect from '@/Components/CategorySelect';
 
 export default function CreateProduct({ auth, categories }) {
     const { data, setData, post, processing, errors } = useForm({
@@ -16,7 +17,7 @@ export default function CreateProduct({ auth, categories }) {
     const [previewImages, setPreviewImages] = useState([]);
 
     const handleImageChange = (e) => {
-        const files = Array.from(e.target.files);
+        const files = Array.from(e.target.files).slice(0, 5); // Max 5 images
         setData('images', files);
 
         const previews = files.map(file => URL.createObjectURL(file));
@@ -73,31 +74,13 @@ export default function CreateProduct({ auth, categories }) {
                                 </div>
 
                                 {/* Category */}
-                                <div>
-                                    <label htmlFor="category_id" className="block text-sm font-medium text-gray-900">
-                                        Category
-                                    </label>
-                                    <select
-                                        id="category_id"
-                                        value={data.category_id}
-                                        onChange={(e) => setData('category_id', e.target.value)}
-                                        className="mt-1 block w-full border border-gray-300 px-3 py-2 text-sm focus:border-gray-900 focus:outline-none focus:ring-0"
-                                        required
-                                    >
-                                        <option value="">Select a category</option>
-                                        {categories.map((category) => (
-                                            <optgroup key={category.id} label={category.name}>
-                                                <option value={category.id}>{category.name}</option>
-                                                {category.children?.map((child) => (
-                                                    <option key={child.id} value={child.id}>
-                                                        → {child.name}
-                                                    </option>
-                                                ))}
-                                            </optgroup>
-                                        ))}
-                                    </select>
-                                    {errors.category_id && <p className="mt-1 text-sm text-red-600">{errors.category_id}</p>}
-                                </div>
+                                <CategorySelect
+                                    categories={categories}
+                                    value={data.category_id}
+                                    onChange={(e) => setData('category_id', e.target.value)}
+                                    error={errors.category_id}
+                                    required
+                                />
 
                                 {/* Description */}
                                 <div>
