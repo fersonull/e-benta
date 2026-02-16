@@ -31,6 +31,25 @@ class Product extends Model
         ];
     }
 
+    protected $appends = ['primary_image'];
+
+    public function getPrimaryImageAttribute(): ?string
+    {
+        $primaryImage = $this->images()->where('is_primary', true)->first();
+        
+        if ($primaryImage) {
+            return asset('storage/' . $primaryImage->image_path);
+        }
+
+        $firstImage = $this->images()->first();
+        
+        if ($firstImage) {
+            return asset('storage/' . $firstImage->image_path);
+        }
+
+        return null;
+    }
+
     public function seller(): BelongsTo
     {
         return $this->belongsTo(Seller::class);

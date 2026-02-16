@@ -2,6 +2,7 @@ import { Head, useForm } from '@inertiajs/react';
 import { useState } from 'react';
 import SellerLayout from '@/Layouts/SellerLayout';
 import CategorySelect from '@/Components/CategorySelect';
+import Alert from '@/Components/Alert';
 
 export default function CreateProduct({ auth, categories }) {
     const { data, setData, post, processing, errors } = useForm({
@@ -15,13 +16,36 @@ export default function CreateProduct({ auth, categories }) {
     });
 
     const [previewImages, setPreviewImages] = useState([]);
+    const [alert, setAlert] = useState(null);
 
     const handleImageChange = (e) => {
-        const files = Array.from(e.target.files).slice(0, 5); // Max 5 images
-        setData('images', files);
+        const newFiles = Array.from(e.target.files);
+        const currentImages = data.images || [];
+        
+        // Validate file sizes (max 2MB per image)
+        const maxSize = 2 * 1024 * 1024; // 2MB in bytes
+        const oversizedFiles = newFiles.filter(file => file.size > maxSize);
+        
+        if (oversizedFiles.length > 0) {
+            setAlert({
+                type: 'error',
+                message: `${oversizedFiles.length} image(s) exceed 2MB limit. Please use smaller images.`
+            });
+            e.target.value = '';
+            return;
+        }
+        
+        // Combine existing and new images, limit to 5 total
+        const combinedImages = [...currentImages, ...newFiles].slice(0, 5);
+        setData('images', combinedImages);
 
-        const previews = files.map(file => URL.createObjectURL(file));
-        setPreviewImages(previews);
+        // Generate previews for new files only
+        const newPreviews = newFiles.map(file => URL.createObjectURL(file));
+        const combinedPreviews = [...previewImages, ...newPreviews].slice(0, 5);
+        setPreviewImages(combinedPreviews);
+        
+        // Reset file input
+        e.target.value = '';
     };
 
     const removeImage = (index) => {
@@ -33,12 +57,25 @@ export default function CreateProduct({ auth, categories }) {
 
     const submit = (e) => {
         e.preventDefault();
-        post(route('seller.products.store'));
+        
+        post(route('seller.products.store'), {
+            forceFormData: true,
+            preserveScroll: true,
+        });
     };
 
     return (
         <SellerLayout user={auth.user}>
             <Head title="Create Product" />
+
+            {/* Alert Component */}
+            {alert && (
+                <Alert
+                    type={alert.type}
+                    message={alert.message}
+                    onClose={() => setAlert(null)}
+                />
+            )}
 
             <div className="min-h-screen bg-white">
                 <div className="mx-auto max-w-4xl px-4 py-12">
@@ -148,16 +185,34 @@ export default function CreateProduct({ auth, categories }) {
                             
                             <div>
                                 <label className="block text-sm font-medium text-gray-900">
-                                    Upload Images (Max 5)
+                                    Upload Images ({previewImages.length}/5)
                                 </label>
+                                <p className="mt-1 text-xs text-gray-500">
+                                    Max 2MB per image. Supported formats: JPEG, PNG, JPG, WEBP
+                                </p>
                                 <input
                                     type="file"
                                     multiple
                                     accept="image/*"
                                     onChange={handleImageChange}
-                                    className="mt-2 block w-full text-sm text-gray-600 file:mr-4 file:border-0 file:bg-gray-900 file:px-4 file:py-2 file:text-sm file:font-medium file:text-white hover:file:bg-gray-800"
+                                    disabled={previewImages.length >= 5}
+                                    className="mt-2 block w-full text-sm text-gray-600 file:mr-4 file:border-0 file:bg-gray-900 file:px-4 file:py-2 file:text-sm file:font-medium file:text-white hover:file:bg-gray-800 disabled:opacity-50 disabled:cursor-not-allowed"
                                 />
+                                {previewImages.length >= 5 && (
+                                    <p className="mt-1 text-sm text-gray-600">
+                                        Maximum of 5 images reached. Remove an image to add more.
+                                    </p>
+                                )}
+                                
+                                {/* General image errors */}
                                 {errors.images && <p className="mt-1 text-sm text-red-600">{errors.images}</p>}
+                                
+                                {/* Individual image errors */}
+                                {Object.keys(errors).filter(key => key.startsWith('images.')).map((key) => (
+                                    <p key={key} className="mt-1 text-sm text-red-600">
+                                        Image {parseInt(key.split('.')[1]) + 1}: {errors[key]}
+                                    </p>
+                                ))}
                                 
                                 {/* Image Previews */}
                                 {previewImages.length > 0 && (
