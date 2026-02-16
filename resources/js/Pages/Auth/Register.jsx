@@ -1,152 +1,202 @@
-import InputError from '@/Components/InputError';
-import InputLabel from '@/Components/InputLabel';
-import PrimaryButton from '@/Components/PrimaryButton';
-import TextInput from '@/Components/TextInput';
-import GuestLayout from '@/Layouts/GuestLayout';
-import { Head, Link, useForm } from '@inertiajs/react';
+import InputError from "@/Components/InputError";
+import { Head, Link, useForm } from "@inertiajs/react";
 
 export default function Register() {
     const { data, setData, post, processing, errors, reset } = useForm({
-        name: '',
-        email: '',
-        password: '',
-        password_confirmation: '',
-        role: 'buyer',
+        name: "",
+        email: "",
+        password: "",
+        password_confirmation: "",
+        role: "buyer",
     });
 
     const submit = (e) => {
         e.preventDefault();
-
-        post(route('register'), {
-            onFinish: () => reset('password', 'password_confirmation'),
+        post(route("register"), {
+            onFinish: () => reset("password", "password_confirmation"),
         });
     };
 
     return (
-        <GuestLayout>
-            <Head title="Register" />
+        <>
+            <Head title="Create account" />
 
-            <form onSubmit={submit}>
-                <div>
-                    <InputLabel htmlFor="name" value="Name" />
-
-                    <TextInput
-                        id="name"
-                        name="name"
-                        value={data.name}
-                        className="mt-1 block w-full"
-                        autoComplete="name"
-                        isFocused={true}
-                        onChange={(e) => setData('name', e.target.value)}
-                        required
-                    />
-
-                    <InputError message={errors.name} className="mt-2" />
-                </div>
-
-                <div className="mt-4">
-                    <InputLabel htmlFor="email" value="Email" />
-
-                    <TextInput
-                        id="email"
-                        type="email"
-                        name="email"
-                        value={data.email}
-                        className="mt-1 block w-full"
-                        autoComplete="username"
-                        onChange={(e) => setData('email', e.target.value)}
-                        required
-                    />
-
-                    <InputError message={errors.email} className="mt-2" />
-                </div>
-
-                <div className="mt-4">
-                    <InputLabel htmlFor="role" value="I want to" />
-
-                    <div className="mt-2 flex gap-4">
-                        <label className="flex items-center">
-                            <input
-                                type="radio"
-                                name="role"
-                                value="buyer"
-                                checked={data.role === 'buyer'}
-                                onChange={(e) => setData('role', e.target.value)}
-                                className="mr-2 rounded border-gray-300 text-indigo-600 shadow-sm focus:ring-indigo-500"
-                            />
-                            <span className="text-sm text-gray-700">Buy products</span>
-                        </label>
-                        <label className="flex items-center">
-                            <input
-                                type="radio"
-                                name="role"
-                                value="seller"
-                                checked={data.role === 'seller'}
-                                onChange={(e) => setData('role', e.target.value)}
-                                className="mr-2 rounded border-gray-300 text-indigo-600 shadow-sm focus:ring-indigo-500"
-                            />
-                            <span className="text-sm text-gray-700">Sell products</span>
-                        </label>
-                    </div>
-
-                    <InputError message={errors.role} className="mt-2" />
-                </div>
-
-                <div className="mt-4">
-                    <InputLabel htmlFor="password" value="Password" />
-
-                    <TextInput
-                        id="password"
-                        type="password"
-                        name="password"
-                        value={data.password}
-                        className="mt-1 block w-full"
-                        autoComplete="new-password"
-                        onChange={(e) => setData('password', e.target.value)}
-                        required
-                    />
-
-                    <InputError message={errors.password} className="mt-2" />
-                </div>
-
-                <div className="mt-4">
-                    <InputLabel
-                        htmlFor="password_confirmation"
-                        value="Confirm Password"
-                    />
-
-                    <TextInput
-                        id="password_confirmation"
-                        type="password"
-                        name="password_confirmation"
-                        value={data.password_confirmation}
-                        className="mt-1 block w-full"
-                        autoComplete="new-password"
-                        onChange={(e) =>
-                            setData('password_confirmation', e.target.value)
-                        }
-                        required
-                    />
-
-                    <InputError
-                        message={errors.password_confirmation}
-                        className="mt-2"
-                    />
-                </div>
-
-                <div className="mt-4 flex items-center justify-end">
-                    <Link
-                        href={route('login')}
-                        className="rounded-md text-sm text-gray-600 underline hover:text-gray-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 dark:text-gray-400 dark:hover:text-gray-100 dark:focus:ring-offset-gray-800"
-                    >
-                        Already registered?
+            <div className="min-h-screen flex items-center justify-center bg-white px-6 py-12">
+                <div className="w-full max-w-sm">
+                    {/* Logo */}
+                    <Link href="/" className="block text-center">
+                        <span className="text-2xl font-medium text-gray-900 tracking-tight">
+                            e-benta
+                        </span>
                     </Link>
 
-                    <PrimaryButton className="ms-4" disabled={processing}>
-                        Register
-                    </PrimaryButton>
+                    {/* Title */}
+                    <h1 className="mt-12 text-2xl font-medium text-gray-900 text-center">
+                        Create your account
+                    </h1>
+
+                    {/* Form */}
+                    <form onSubmit={submit} className="mt-8 space-y-6">
+                        {/* Role Selection */}
+                        <div>
+                            <label className="block text-sm font-medium text-gray-900 mb-3">
+                                Account Type
+                            </label>
+                            <div className="grid grid-cols-2 gap-3">
+                                <button
+                                    type="button"
+                                    onClick={() => setData("role", "buyer")}
+                                    className={`px-4 py-3 text-sm text-left border transition-colors ${
+                                        data.role === "buyer"
+                                            ? "border-gray-900 bg-gray-50"
+                                            : "border-gray-200 hover:border-gray-300"
+                                    }`}
+                                >
+                                    <div className="font-medium text-gray-900">
+                                        Buyer
+                                    </div>
+                                    <div className="text-xs text-gray-500 mt-0.5">
+                                        Shop products
+                                    </div>
+                                </button>
+
+                                <button
+                                    type="button"
+                                    onClick={() => setData("role", "seller")}
+                                    className={`px-4 py-3 text-sm text-left border transition-colors ${
+                                        data.role === "seller"
+                                            ? "border-gray-900 bg-gray-50"
+                                            : "border-gray-200 hover:border-gray-300"
+                                    }`}
+                                >
+                                    <div className="font-medium text-gray-900">
+                                        Seller
+                                    </div>
+                                    <div className="text-xs text-gray-500 mt-0.5">
+                                        Sell products
+                                    </div>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label
+                                htmlFor="name"
+                                className="block text-sm font-medium text-gray-900 mb-2"
+                            >
+                                Name
+                            </label>
+                            <input
+                                id="name"
+                                type="text"
+                                name="name"
+                                value={data.name}
+                                onChange={(e) =>
+                                    setData("name", e.target.value)
+                                }
+                                className="w-full px-3 py-2 text-sm border border-gray-200 focus:outline-none focus:border-gray-400 transition-colors"
+                                autoFocus
+                            />
+                            <InputError
+                                message={errors.name}
+                                className="mt-1"
+                            />
+                        </div>
+
+                        <div>
+                            <label
+                                htmlFor="email"
+                                className="block text-sm font-medium text-gray-900 mb-2"
+                            >
+                                Email
+                            </label>
+                            <input
+                                id="email"
+                                type="email"
+                                name="email"
+                                value={data.email}
+                                onChange={(e) =>
+                                    setData("email", e.target.value)
+                                }
+                                className="w-full px-3 py-2 text-sm border border-gray-200 focus:outline-none focus:border-gray-400 transition-colors"
+                            />
+                            <InputError
+                                message={errors.email}
+                                className="mt-1"
+                            />
+                        </div>
+
+                        <div>
+                            <label
+                                htmlFor="password"
+                                className="block text-sm font-medium text-gray-900 mb-2"
+                            >
+                                Password
+                            </label>
+                            <input
+                                id="password"
+                                type="password"
+                                name="password"
+                                value={data.password}
+                                onChange={(e) =>
+                                    setData("password", e.target.value)
+                                }
+                                className="w-full px-3 py-2 text-sm border border-gray-200 focus:outline-none focus:border-gray-400 transition-colors"
+                            />
+                            <InputError
+                                message={errors.password}
+                                className="mt-1"
+                            />
+                        </div>
+
+                        <div>
+                            <label
+                                htmlFor="password_confirmation"
+                                className="block text-sm font-medium text-gray-900 mb-2"
+                            >
+                                Confirm Password
+                            </label>
+                            <input
+                                id="password_confirmation"
+                                type="password"
+                                name="password_confirmation"
+                                value={data.password_confirmation}
+                                onChange={(e) =>
+                                    setData(
+                                        "password_confirmation",
+                                        e.target.value,
+                                    )
+                                }
+                                className="w-full px-3 py-2 text-sm border border-gray-200 focus:outline-none focus:border-gray-400 transition-colors"
+                            />
+                            <InputError
+                                message={errors.password_confirmation}
+                                className="mt-1"
+                            />
+                        </div>
+
+                        <button
+                            type="submit"
+                            disabled={processing}
+                            className="w-full py-2.5 text-sm font-medium text-white bg-gray-900 hover:bg-gray-800 transition-colors disabled:opacity-50"
+                        >
+                            {processing
+                                ? "Creating account..."
+                                : "Create account"}
+                        </button>
+                    </form>
+
+                    <p className="mt-8 text-center text-sm text-gray-600">
+                        Already have an account?{" "}
+                        <Link
+                            href={route("login")}
+                            className="text-gray-900 font-medium hover:underline"
+                        >
+                            Sign in
+                        </Link>
+                    </p>
                 </div>
-            </form>
-        </GuestLayout>
+            </div>
+        </>
     );
 }

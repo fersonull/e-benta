@@ -23,7 +23,7 @@ Route::name('buyer.')->group(function () {
     Route::get('/products', [BuyerProductController::class, 'index'])->name('products.index');
     Route::get('/products/{product}', [BuyerProductController::class, 'show'])->name('products.show');
 
-    Route::middleware(['auth', 'verified'])->group(function () {
+    Route::middleware(['auth'])->group(function () {
         Route::get('/cart', [CartController::class, 'index'])->name('cart.index');
         Route::post('/cart', [CartController::class, 'store'])->name('cart.store');
         Route::patch('/cart/{cartItem}', [CartController::class, 'update'])->name('cart.update');
@@ -38,7 +38,7 @@ Route::name('buyer.')->group(function () {
 });
 
 // Seller Routes
-Route::prefix('seller')->name('seller.')->middleware(['auth', 'verified'])->group(function () {
+Route::prefix('seller')->name('seller.')->middleware(['auth'])->group(function () {
     Route::get('/store/create', [StoreController::class, 'create'])->name('store.create');
     Route::post('/store', [StoreController::class, 'store'])->name('store.store');
     Route::get('/store/edit', [StoreController::class, 'edit'])->name('store.edit');

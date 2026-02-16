@@ -1,5 +1,3 @@
-import PrimaryButton from '@/Components/PrimaryButton';
-import GuestLayout from '@/Layouts/GuestLayout';
 import { Head, Link, useForm } from '@inertiajs/react';
 
 export default function VerifyEmail({ status }) {
@@ -7,44 +5,54 @@ export default function VerifyEmail({ status }) {
 
     const submit = (e) => {
         e.preventDefault();
-
         post(route('verification.send'));
     };
 
     return (
-        <GuestLayout>
+        <>
             <Head title="Email Verification" />
 
-            <div className="mb-4 text-sm text-gray-600 dark:text-gray-400">
-                Thanks for signing up! Before getting started, could you verify
-                your email address by clicking on the link we just emailed to
-                you? If you didn't receive the email, we will gladly send you
-                another.
+            <div className="min-h-screen flex items-center justify-center bg-white px-6">
+                <div className="w-full max-w-sm">
+                    {/* Logo */}
+                    <div className="text-center">
+                        <span className="text-2xl font-medium text-gray-900 tracking-tight">e-benta</span>
+                    </div>
+
+                    {/* Title */}
+                    <h1 className="mt-12 text-2xl font-medium text-gray-900 text-center">
+                        Verify your email
+                    </h1>
+                    <p className="mt-3 text-sm text-gray-600 text-center">
+                        We sent a verification link to your email address. Please click the link to verify your account.
+                    </p>
+
+                    {status === 'verification-link-sent' && (
+                        <div className="mt-6 p-3 text-sm text-gray-600 bg-gray-50 border border-gray-100">
+                            A new verification link has been sent to your email address.
+                        </div>
+                    )}
+
+                    <form onSubmit={submit} className="mt-8 space-y-4">
+                        <button
+                            type="submit"
+                            disabled={processing}
+                            className="w-full py-2.5 text-sm font-medium text-white bg-gray-900 hover:bg-gray-800 transition-colors disabled:opacity-50"
+                        >
+                            {processing ? 'Sending...' : 'Resend Verification Email'}
+                        </button>
+
+                        <Link
+                            href={route('logout')}
+                            method="post"
+                            as="button"
+                            className="block w-full text-center text-sm text-gray-600 hover:text-gray-900"
+                        >
+                            Sign out
+                        </Link>
+                    </form>
+                </div>
             </div>
-
-            {status === 'verification-link-sent' && (
-                <div className="mb-4 text-sm font-medium text-green-600 dark:text-green-400">
-                    A new verification link has been sent to the email address
-                    you provided during registration.
-                </div>
-            )}
-
-            <form onSubmit={submit}>
-                <div className="mt-4 flex items-center justify-between">
-                    <PrimaryButton disabled={processing}>
-                        Resend Verification Email
-                    </PrimaryButton>
-
-                    <Link
-                        href={route('logout')}
-                        method="post"
-                        as="button"
-                        className="rounded-md text-sm text-gray-600 underline hover:text-gray-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 dark:text-gray-400 dark:hover:text-gray-100 dark:focus:ring-offset-gray-800"
-                    >
-                        Log Out
-                    </Link>
-                </div>
-            </form>
-        </GuestLayout>
+        </>
     );
 }

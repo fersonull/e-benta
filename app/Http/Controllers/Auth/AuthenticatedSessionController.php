@@ -33,7 +33,9 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerate();
 
-        return redirect()->intended(route('dashboard', absolute: false));
+        $redirectRoute = $request->user()->isSeller() ? 'seller.dashboard' : 'buyer.products.index';
+
+        return redirect()->intended(route($redirectRoute, absolute: false));
     }
 
     /**

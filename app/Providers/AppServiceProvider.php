@@ -26,6 +26,11 @@ class AppServiceProvider extends ServiceProvider
     {
         Vite::prefetch(concurrency: 3);
 
+        // Force HTTPS in production
+        if (config('app.env') === 'production') {
+            \Illuminate\Support\Facades\URL::forceScheme('https');
+        }
+
         Event::listen(OrderPlaced::class, [
             UpdateInventory::class,
             SendOrderConfirmation::class,
