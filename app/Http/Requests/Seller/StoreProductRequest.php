@@ -8,7 +8,7 @@ class StoreProductRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        return $this->user()->isSeller() && $this->user()->seller?->isActive();
+        return $this->user()->isSeller();
     }
 
     public function rules(): array

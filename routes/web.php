@@ -7,6 +7,7 @@ use App\Http\Controllers\Buyer\CheckoutController;
 use App\Http\Controllers\Buyer\OrderController as BuyerOrderController;
 use App\Http\Controllers\Buyer\ProductController as BuyerProductController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\Seller\CategoryController;
 use App\Http\Controllers\Seller\DashboardController as SellerDashboardController;
 use App\Http\Controllers\Seller\OrderController as SellerOrderController;
 use App\Http\Controllers\Seller\ProductController as SellerProductController;
@@ -45,6 +46,10 @@ Route::prefix('seller')->name('seller.')->middleware(['auth'])->group(function (
     Route::patch('/store', [StoreController::class, 'update'])->name('store.update');
 
     Route::get('/dashboard', [SellerDashboardController::class, 'index'])->name('dashboard');
+
+    Route::get('/categories', [CategoryController::class, 'index'])->name('categories.index');
+    Route::post('/categories', [CategoryController::class, 'store'])->name('categories.store');
+    Route::delete('/categories/{category}', [CategoryController::class, 'destroy'])->name('categories.destroy');
 
     Route::resource('products', SellerProductController::class);
 

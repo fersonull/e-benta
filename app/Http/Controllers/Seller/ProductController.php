@@ -17,9 +17,8 @@ use Inertia\Response;
 
 class ProductController extends Controller
 {
-    public function __construct(private ProductService $productService)
-    {
-    }
+
+    public function __construct(private ProductService $productService) {}
 
     public function index(Request $request): Response
     {
@@ -35,9 +34,19 @@ class ProductController extends Controller
         ]);
     }
 
-    public function create(): Response
+    public function create(Request $request): Response
     {
-        $categories = Category::whereNull('parent_id')->with('children')->get();
+        $seller = $request->user()->seller;
+
+        if (!$seller) {
+            return redirect()->route('seller.store.create')
+                ->with('error', 'Please create your seller store first');
+        }
+
+        $categories = Category::where('seller_id', $seller->id)
+            ->whereNull('parent_id')
+            ->with('children')
+            ->get();
 
         return Inertia::render('Seller/Products/Create', [
             'categories' => $categories,
@@ -48,15 +57,19 @@ class ProductController extends Controller
     {
         $seller = $request->user()->seller;
 
+        if (!$seller) {
+            return back()->with('error', 'Please create your seller store first');
+        }
+
         $product = $this->productService->create($seller, $request->validated());
 
         return redirect()->route('seller.products.index')
             ->with('success', 'Product created successfully');
     }
 
-    public function edit(Product $product): Response
+    public function edit(Request $request, Product $product): Response
     {
-        $this->authorize('update', $product);
+        abort_unless($request->user()->seller && $product->seller_id === $request->user()->seller->id, 403);
 
         $categories = Category::whereNull('parent_id')->with('children')->get();
         $product->load('images');
@@ -69,7 +82,7 @@ class ProductController extends Controller
 
     public function update(UpdateProductRequest $request, Product $product): RedirectResponse
     {
-        $this->authorize('update', $product);
+        abort_unless($request->user()->seller && $product->seller_id === $request->user()->seller->id, 403);
 
         $this->productService->update($product, $request->validated());
 
@@ -77,9 +90,9 @@ class ProductController extends Controller
             ->with('success', 'Product updated successfully');
     }
 
-    public function destroy(Product $product): RedirectResponse
+    public function destroy(Request $request, Product $product): RedirectResponse
     {
-        $this->authorize('delete', $product);
+        abort_unless($request->user()->seller && $product->seller_id === $request->user()->seller->id, 403);
 
         $this->productService->delete($product);
 
