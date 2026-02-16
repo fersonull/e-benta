@@ -1,10 +1,55 @@
-import { Head, Link } from '@inertiajs/react';
+import { Head, Link, router } from '@inertiajs/react';
+import { useState } from 'react';
 import SellerLayout from '@/Layouts/SellerLayout';
+import ConfirmDialog from '@/Components/ConfirmDialog';
+import Alert from '@/Components/Alert';
 
 export default function Index({ auth, products }) {
+    const [confirmDialog, setConfirmDialog] = useState(null);
+    const [alert, setAlert] = useState(null);
+
+    const handleDelete = (product) => {
+        setConfirmDialog({
+            title: 'Delete Product',
+            message: `Are you sure you want to delete "${product.name}"? This action cannot be undone.`,
+            confirmText: 'Delete',
+            confirmAction: () => {
+                router.delete(`/seller/products/${product.id}`, {
+                    onSuccess: () => {
+                        setConfirmDialog(null);
+                        setAlert({
+                            type: 'success',
+                            message: 'Product deleted successfully! 🗑️'
+                        });
+                    },
+                });
+            },
+        });
+    };
+
     return (
         <SellerLayout user={auth.user}>
             <Head title="My Products" />
+
+            {/* Toast Alert */}
+            {alert && (
+                <Alert
+                    type={alert.type}
+                    message={alert.message}
+                    onClose={() => setAlert(null)}
+                />
+            )}
+
+            {/* Confirmation Dialog */}
+            {confirmDialog && (
+                <ConfirmDialog
+                    title={confirmDialog.title}
+                    message={confirmDialog.message}
+                    confirmText={confirmDialog.confirmText}
+                    onConfirm={confirmDialog.confirmAction}
+                    onCancel={() => setConfirmDialog(null)}
+                />
+            )}
 
             <div className="min-h-screen bg-white">
 
@@ -76,14 +121,12 @@ export default function Index({ auth, products }) {
                                                 >
                                                     Edit
                                                 </Link>
-                                                <Link
-                                                    href={`/seller/products/${product.id}`}
-                                                    method="delete"
-                                                    as="button"
+                                                <button
+                                                    onClick={() => handleDelete(product)}
                                                     className="text-gray-500 hover:text-gray-900"
                                                 >
                                                     Delete
-                                                </Link>
+                                                </button>
                                             </td>
                                         </tr>
                                     ))}

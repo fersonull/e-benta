@@ -1,11 +1,34 @@
-import { Link } from '@inertiajs/react';
-import { useState } from 'react';
+import { Link, usePage } from '@inertiajs/react';
+import { useState, useEffect } from 'react';
+import Alert from '@/Components/Alert';
 
 export default function SellerLayout({ user, children }) {
     const [showDropdown, setShowDropdown] = useState(false);
+    const [alert, setAlert] = useState(null);
+    const { flash } = usePage().props;
+
+    useEffect(() => {
+        if (flash?.success) {
+            setAlert({ type: 'success', message: flash.success });
+        } else if (flash?.error) {
+            setAlert({ type: 'error', message: flash.error });
+        } else if (flash?.warning) {
+            setAlert({ type: 'warning', message: flash.warning });
+        } else if (flash?.info) {
+            setAlert({ type: 'info', message: flash.info });
+        }
+    }, [flash]);
 
     return (
         <div className="min-h-screen bg-white">
+            {/* Toast Notification */}
+            {alert && (
+                <Alert
+                    type={alert.type}
+                    message={alert.message}
+                    onClose={() => setAlert(null)}
+                />
+            )}
             {/* Navbar */}
             <nav className="border-b border-gray-200">
                 <div className="mx-auto max-w-7xl px-4">

@@ -50,6 +50,12 @@ class ProductService
 
             $product->update($updateData);
 
+            // Handle deleted images
+            if (isset($data['deleted_images']) && is_array($data['deleted_images'])) {
+                $this->deleteImages($product, $data['deleted_images']);
+            }
+
+            // Upload new images
             if (isset($data['images']) && is_array($data['images'])) {
                 $this->uploadImages($product, $data['images']);
             }
@@ -79,6 +85,16 @@ class ProductService
                     'sort_order' => $index,
                 ]);
             }
+        }
+    }
+
+    public function deleteImages(Product $product, array $imageIds): void
+    {
+        $images = $product->images()->whereIn('id', $imageIds)->get();
+        
+        foreach ($images as $image) {
+            Storage::disk('public')->delete($image->image_path);
+            $image->delete();
         }
     }
 

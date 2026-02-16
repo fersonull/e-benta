@@ -61,6 +61,18 @@ export default function CreateProduct({ auth, categories }) {
         post(route('seller.products.store'), {
             forceFormData: true,
             preserveScroll: true,
+            onSuccess: () => {
+                setAlert({
+                    type: 'success',
+                    message: 'Product created successfully! 🎉'
+                });
+            },
+            onError: () => {
+                setAlert({
+                    type: 'error',
+                    message: 'Failed to create product. Please check the form.'
+                });
+            },
         });
     };
 

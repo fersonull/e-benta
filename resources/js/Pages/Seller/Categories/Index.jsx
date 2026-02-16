@@ -1,9 +1,11 @@
 import { Head, useForm, router } from '@inertiajs/react';
 import { useState } from 'react';
 import SellerLayout from '@/Layouts/SellerLayout';
+import Alert from '@/Components/Alert';
 
 export default function CategoriesIndex({ auth, categories }) {
     const [showForm, setShowForm] = useState(false);
+    const [alert, setAlert] = useState(null);
     const { data, setData, post, processing, errors, reset } = useForm({
         name: '',
         description: '',
@@ -16,19 +18,39 @@ export default function CategoriesIndex({ auth, categories }) {
             onSuccess: () => {
                 reset();
                 setShowForm(false);
+                setAlert({
+                    type: 'success',
+                    message: 'Category created successfully! 🎉'
+                });
             },
         });
     };
 
     const deleteCategory = (categoryId) => {
         if (confirm('Are you sure you want to delete this category?')) {
-            router.delete(route('seller.categories.destroy', categoryId));
+            router.delete(route('seller.categories.destroy', categoryId), {
+                onSuccess: () => {
+                    setAlert({
+                        type: 'success',
+                        message: 'Category deleted successfully! 🗑️'
+                    });
+                },
+            });
         }
     };
 
     return (
         <SellerLayout user={auth.user}>
             <Head title="Product Categories" />
+
+            {/* Toast Alert */}
+            {alert && (
+                <Alert
+                    type={alert.type}
+                    message={alert.message}
+                    onClose={() => setAlert(null)}
+                />
+            )}
 
             <div className="min-h-screen bg-white">
                 <div className="mx-auto max-w-4xl px-4 py-12">

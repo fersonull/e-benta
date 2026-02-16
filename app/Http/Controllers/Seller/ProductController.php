@@ -71,7 +71,10 @@ class ProductController extends Controller
     {
         abort_unless($request->user()->seller && $product->seller_id === $request->user()->seller->id, 403);
 
-        $categories = Category::whereNull('parent_id')->with('children')->get();
+        $categories = Category::where('seller_id', $request->user()->seller->id)
+            ->whereNull('parent_id')
+            ->with('children')
+            ->get();
         $product->load('images');
 
         return Inertia::render('Seller/Products/Edit', [

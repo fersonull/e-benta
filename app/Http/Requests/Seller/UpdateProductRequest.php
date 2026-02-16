@@ -22,6 +22,8 @@ class UpdateProductRequest extends FormRequest
             'status' => 'sometimes|required|in:draft,active,inactive',
             'images' => 'nullable|array|max:5',
             'images.*' => 'image|mimes:jpeg,png,jpg,webp|max:2048',
+            'deleted_images' => 'nullable|array',
+            'deleted_images.*' => 'integer|exists:product_images,id',
         ];
     }
 }

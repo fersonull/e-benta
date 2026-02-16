@@ -51,7 +51,7 @@ class CategoryController extends Controller
             'parent_id' => $request->parent_id,
         ]);
 
-        return back()->with('success', 'Category created successfully');
+        return back()->with('success', 'Category created successfully! 🎉');
     }
 
     public function destroy(Request $request, Category $category): RedirectResponse
@@ -60,6 +60,6 @@ class CategoryController extends Controller
 
         $category->delete();
 
-        return back()->with('success', 'Category deleted successfully');
+        return back()->with('success', 'Category deleted successfully! 🗑️');
     }
 }
