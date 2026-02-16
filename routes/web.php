@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Http\Controllers\Buyer\AddressController;
 use App\Http\Controllers\Buyer\CartController;
 use App\Http\Controllers\Buyer\CheckoutController;
 use App\Http\Controllers\Buyer\OrderController as BuyerOrderController;
@@ -32,6 +33,9 @@ Route::name('buyer.')->group(function () {
 
         Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout.index');
         Route::post('/checkout', [CheckoutController::class, 'store'])->name('checkout.store');
+        
+        Route::post('/addresses', [AddressController::class, 'store'])->name('addresses.store');
+        Route::delete('/addresses/{address}', [AddressController::class, 'destroy'])->name('addresses.destroy');
 
         Route::get('/orders', [BuyerOrderController::class, 'index'])->name('orders.index');
         Route::get('/orders/{order}', [BuyerOrderController::class, 'show'])->name('orders.show');

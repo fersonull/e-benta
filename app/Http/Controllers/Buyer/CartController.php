@@ -16,9 +16,7 @@ use Inertia\Response;
 
 class CartController extends Controller
 {
-    public function __construct(private CartService $cartService)
-    {
-    }
+    public function __construct(private CartService $cartService) {}
 
     public function index(Request $request): Response
     {
@@ -37,7 +35,7 @@ class CartController extends Controller
     public function store(AddToCartRequest $request): RedirectResponse
     {
         $product = Product::findOrFail($request->product_id);
-        
+
         $cart = $this->cartService->getOrCreateCart(
             $request->user(),
             $request->session()->getId()
